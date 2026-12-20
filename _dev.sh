@@ -1,0 +1,1 @@
+http-server ./ -c-1 -a localhost -p 8223 -o ./dev.html
