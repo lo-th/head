@@ -12,7 +12,7 @@ Custom textures remap, render on three tsl and post process.<br>
 I use default three MeshSSSNodeMaterial and focus effect<br>
 
 
-### Improvement
+### Roadmap
 
 Convert to full webgpu tsl vertex tranform<br> 
 Add on head morph manimulator<br>
