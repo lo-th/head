@@ -25,7 +25,7 @@ export function initUI( renderer, scene, head, dirLight, rimLight, switchEnvmap 
 	    showOver:0, font:'Segoe UI', fontSize:13, fontWeight:'500', shadow:'none' 
     }
 
-    ui = new UIL.Gui( { w:340, h:20, css:'left:12px; top:12px;', colors:colors, bottomText:['options', 'close' ] } )
+    ui = new UIL.Gui( { w:340, h:26, css:'left:12px; top:12px;', colors:colors, topClose: 'left' } )
     ui.content.style.borderRadius = '8px'
     ui.content.style.border = '1px solid #303030'
 
@@ -36,7 +36,7 @@ export function initUI( renderer, scene, head, dirLight, rimLight, switchEnvmap 
 
 
 
-    ui.add( 'title',  { name:'Material setting', weight:'bold', align:'center', h:30 })
+    //ui.add( 'title',  { name:'Material setting', weight:'bold', align:'center', h:30 })
 
     //ui.add( 'button', { name:'reset', h:30 }).onChange( ()=>{ head.model.resetIdentity() })
     //ui.add( 'bool', { name:'Tour', h:30 }).onChange( (b)=>{ head.setExpressionTour(b) })
@@ -74,25 +74,28 @@ function Material(renderer, scene, head, dirLight, rimLight, switchEnvmap ){
 
 	}
 
-
-	ui.add( option, 'envmap', {  rename:'Environement', type:'selector', unselect:false, values:[ 'photo', 'tatami', 'tomoco', 'lobby', 'station' ], h:30 }).onChange((v)=>{ switchEnvmap(v) })
-
-	ui.add( option, 'textures', {  rename:'Skin Texture', type:'selector', unselect:false, values:[ 'M1', 'M2', 'M3', 'M4', 'W1', 'W2', 'W3', 'W4' ], h:30 }).onChange((v)=>{ head.switchMap(v) })
-	ui.add( option, 'eyes', {  rename:'Eyes Texture', type:'selector', unselect:false, values:[ '01', '02', '03', '04', '05', '06' ], h:30 }).onChange((v)=>{ head.switchEye(v) })
+	let gi = ui.add('group', { name:'Setting', mark:'#FAEE1E', select:'#575317', h:30, open:true });
+       
 
 
-	ui.add( 'empty', { h:6 })
+	gi.add( option, 'envmap', {  rename:'Environement', type:'selector', unselect:false, values:[ 'photo', 'tatami', 'tomoco', 'lobby', 'station' ], h:30 }).onChange((v)=>{ switchEnvmap(v) })
+
+	gi.add( option, 'textures', {  rename:'Skin Texture', type:'selector', unselect:false, values:[ 'M1', 'M2', 'M3', 'M4', 'W1', 'W2', 'W3', 'W4' ], h:30 }).onChange((v)=>{ head.switchMap(v) })
+	gi.add( option, 'eyes', {  rename:'Eyes Texture', type:'selector', unselect:false, values:[ '01', '02', '03', '04', '05', '06' ], h:30 }).onChange((v)=>{ head.switchEye(v) })
+
+
+	gi.add( 'empty', { h:6 })
 
 	const m = 2
     
 
-    ui.add( renderer, 'toneMappingExposure', { rename:'Exposure', min:0, max:2, color:'#ff0', mode:m } )
-	ui.add( scene, 'environmentIntensity', { rename:'Env Intensity', min:0, max:10, color:'#ff0', mode:m } )
-	ui.add( dirLight, 'intensity', { rename:'key intensity',  min:0, max:10, color:'#ff0', mode:m } )
-	ui.add( rimLight, 'intensity', { rename:'rim intensity',min:0, max:10, color:'#ff0', mode:m } )
+    gi.add( renderer, 'toneMappingExposure', { rename:'Exposure', min:0, max:2, color:'#ff0', mode:m } )
+	gi.add( scene, 'environmentIntensity', { rename:'Env Intensity', min:0, max:10, color:'#ff0', mode:m } )
+	gi.add( dirLight, 'intensity', { rename:'key intensity',  min:0, max:10, color:'#ff0', mode:m } )
+	gi.add( rimLight, 'intensity', { rename:'rim intensity',min:0, max:10, color:'#ff0', mode:m } )
 
 	
-	let gs = ui.add('group', { name:'SSS', open:true })
+	let gs = ui.add('group', { name:'Material SSS', mark:'#0ff', open:true })
 
 	gs.add( option, 'distortion', { min:0, max:1, color:'#0ff', mode:m } ).onChange((v)=>{ m0.thicknessDistortionNode.value = v })
 	gs.add( option, 'ambient', { min:0, max:2, color:'#0ff', mode:m } ).onChange((v)=>{ m0.thicknessAmbientNode.value = v })
